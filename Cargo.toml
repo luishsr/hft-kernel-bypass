@@ -1,0 +1,25 @@
+[package]
+name = "hft-tcp"
+version = "0.1.0"
+edition = "2021"
+description = "Userspace TCP stack in Rust with DPDK for high-frequency trading"
+license = "MIT"
+
+[features]
+default = []
+dpdk = []
+
+[dependencies]
+libc = "0.2"
+
+[build-dependencies]
+pkg-config = "0.3"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+
+[profile.release.build-override]
+opt-level = 0
